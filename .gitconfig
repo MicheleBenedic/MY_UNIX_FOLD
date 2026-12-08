@@ -1,0 +1,2 @@
+[alias]
+    ads = !git add . && git status
