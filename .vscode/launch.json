@@ -1,0 +1,45 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            // Debug del target CMake scelto nella barra di stato (icona "Launch target",
+            // estensione CMake Tools). Vale per qualsiasi esercizio: basta cambiare il
+            // target lì. L'eseguibile sta in build/, non in <cartella>/bin come nella
+            // convenzione sotto.
+            "name": "Debug target CMake",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${command:cmake.launchTargetPath}",
+            "cwd": "${command:cmake.launchTargetDirectory}",
+            "terminal": "integrated",
+            "env": {
+                "ASAN_OPTIONS": "detect_leaks=0"
+            },
+            "preRunCommands": [
+                "command source '${workspaceFolder}/.lldbinit'"
+            ],
+            "preLaunchTask": "build target CMake"
+        } /* ,
+        {
+            // F5 = debug, Ctrl+F5 = esegui senza debugger.
+            // Avvia l'eseguibile del file aperto: <cartella>/bin/<nome>
+            "name": "Esegui file corrente",
+            "type": "lldb",
+            "request": "launch",
+            "program": "${fileDirname}/bin/${fileBasenameNoExtension}",
+            "cwd": "${fileDirname}",
+            "terminal": "integrated", // necessario per leggere da tastiera (cin)
+            // Sotto il debugger la ricerca dei memory leak (LeakSanitizer) non funziona e
+            // farebbe fallire il programma: è spenta. Gli altri controlli restano attivi.
+            // Per cercare i leak: Tasks: Run Task -> "esegui con controllo leak".
+            "env": {
+                "ASAN_OPTIONS": "detect_leaks=0"
+            },
+            // Impostazioni di lldb del progetto (vedi il file .lldbinit nella radice)
+            "preRunCommands": [
+                "command source '${workspaceFolder}/.lldbinit'"
+            ],
+            "preLaunchTask": "build file corrente"
+        } */
+    ]
+}

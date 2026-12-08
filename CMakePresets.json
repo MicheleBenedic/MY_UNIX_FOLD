@@ -1,0 +1,115 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 25,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang-22",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "USE_LIBCXX": "OFF"
+      }
+    },
+    {
+      "name": "libc",
+      "hidden": true,
+      "inherits": "base",
+      "cacheVariables": {
+        "USE_LIBC": "ON"
+      }
+    },
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "description": "-O0, simboli, sanitizer; libstdc (GNU)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "RelWithDebInfo",
+      "description": "Come Release, con simboli di debug; libstdc (GNU)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "description": "-O3, -march=native; libstdc (GNU)",
+      "inherits": "base",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "debug-libc",
+      "displayName": "Debug (libc)",
+      "description": "-O0, simboli, sanitizer; libc (LLVM)",
+      "inherits": "libc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "relwithdebinfo-libc",
+      "displayName": "RelWithDebInfo (libc)",
+      "description": "Come Release, con simboli di debug; libc (LLVM)",
+      "inherits": "libc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      }
+    },
+    {
+      "name": "release-libc",
+      "displayName": "Release (libc)",
+      "description": "-O3, -march=native; libc (LLVM)",
+      "inherits": "libc",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "debug",
+      "displayName": "Debug",
+      "configurePreset": "debug"
+    },
+    {
+      "name": "relwithdebinfo",
+      "displayName": "RelWithDebInfo",
+      "configurePreset": "relwithdebinfo"
+    },
+    {
+      "name": "release",
+      "displayName": "Release",
+      "configurePreset": "release"
+    },
+    {
+      "name": "debug-libc",
+      "displayName": "Debug (libc)",
+      "configurePreset": "debug-libc"
+    },
+    {
+      "name": "relwithdebinfo-libc",
+      "displayName": "RelWithDebInfo (libc)",
+      "configurePreset": "relwithdebinfo-libc"
+    },
+    {
+      "name": "release-libc",
+      "displayName": "Release (libc)",
+      "configurePreset": "release-libc"
+    }
+  ]
+}

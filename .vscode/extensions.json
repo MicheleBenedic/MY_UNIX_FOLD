@@ -1,0 +1,12 @@
+{
+    "recommendations": [
+        "ms-vscode.cmake-tools",
+        "llvm-vs-code-extensions.vscode-clangd",
+        "vadimcn.vscode-lldb",
+        "xaver.clang-format"
+    ],
+    // In conflitto con clangd (IntelliSense doppio)
+    "unwantedRecommendations": [
+        "ms-vscode.cpptools"
+    ]
+}

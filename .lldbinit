@@ -1,0 +1,16 @@
+# Impostazioni di lldb per il debug in VS Code (CodeLLDB).
+# Caricato da .vscode/launch.json con "preRunCommands", cioè dopo la creazione del
+# target: negli "initCommands" CodeLLDB reimposterebbe il formato del disassembly.
+
+# Debug Console: stampa fino a 1024 elementi di array e contenitori (default: 24).
+# Il pannello Variabili li mostra comunque tutti.
+settings set target.max-children-count 1024
+
+# Step into: non entrare mai nella libreria C e nelle librerie standard C++.
+# I simboli di debug di glibc sono installati (libc6-dbg): senza questa riga lldb
+# entrerebbe in printf, puts, ... Per fermarti in una tua funzione chiamata da una
+# funzione di libreria (es. il comparatore di std::sort) metti un breakpoint lì.
+settings set target.process.thread.step-avoid-libraries libc.so.6 libstdc++.so.6 libc++.so.1
+
+# Disassembly in sintassi Intel (mov rax, rbx) invece di AT&T (movq %rbx, %rax).
+settings set target.x86-disassembly-flavor intel

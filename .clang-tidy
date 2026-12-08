@@ -1,0 +1,14 @@
+
+---
+Checks: >
+  -*,
+  clang-analyzer-*,
+  clang-diagnose-*,
+  bugprone-*,
+  performance-*,
+  portability-*,
+  
+
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*'
+FormatStyle: file

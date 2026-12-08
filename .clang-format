@@ -1,0 +1,78 @@
+# CPP VERSION
+# clang-format treats both "C" and "C++" files with "Language: Cpp".
+# Needs at least clang-format >= 16 (per LineEnding, InsertNewlineAtEOF, ecc.)
+---
+Language: Cpp
+BasedOnStyle: LLVM
+
+# --- Indentation ---
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+IndentCaseLabels: true
+IndentPPDirectives: AfterHash
+NamespaceIndentation: All
+
+# --- Line length ---
+ColumnLimit: 100
+
+# --- Curly Brackets (K&R style / "Attach", functions included) ---
+BreakBeforeBraces: Attach
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+
+# --- Pointers and references (int* p, int& r) ---
+PointerAlignment: Left
+DerivePointerAlignment: false
+ReferenceAlignment: Right
+
+# --- Spacing ---
+SpaceAfterCStyleCast: false
+SpaceBeforeParens: ControlStatements
+SpacesInParentheses: false
+SpacesBeforeTrailingComments: 1
+Cpp11BracedListStyle: true
+
+# --- Allignment ---
+AlignAfterOpenBracket: Align
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignTrailingComments: true
+AlignOperands: Align
+
+# --- Line interruptions ---
+BreakBeforeBinaryOperators: None
+BreakConstructorInitializers: AfterColon
+PackConstructorInitializers: Never
+BinPackArguments: true
+BinPackParameters: true
+AlwaysBreakTemplateDeclarations: Yes
+
+# --- Include ---
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeCategories:
+  # C/C++ standard system headers (<vector>, <stdio.h>, ...)
+  - Regex: '^<[a-zA-Z0-9_]+(\.h)?>$'
+    Priority: 2
+  # Third party libraries (<boost/...>, <fmt/...>)
+  - Regex: '^<.*>$'
+    Priority: 3
+  # Project's headers ("...")
+  - Regex: '^".*"$'
+    Priority: 1
+
+# --- Misc ---
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+ReflowComments: true
+FixNamespaceComments: true
+InsertNewlineAtEOF: true
+LineEnding: LF
+Standard: Latest
+...
