@@ -12,7 +12,7 @@ UseTab: Never
 ContinuationIndentWidth: 4
 AccessModifierOffset: -4
 IndentCaseLabels: true
-IndentPPDirectives: AfterHash
+IndentPPDirectives: None
 NamespaceIndentation: All
 
 # --- Line length ---

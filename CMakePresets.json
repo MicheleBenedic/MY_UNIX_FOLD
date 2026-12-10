@@ -10,25 +10,16 @@
       "name": "base",
       "hidden": true,
       "generator": "Ninja",
-      "binaryDir": "${sourceDir}/build",
+      "binaryDir": "${sourceDir}/build/${presetName}",
       "cacheVariables": {
-        "CMAKE_CXX_COMPILER": "clang-22",
-        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
-        "USE_LIBCXX": "OFF"
-      }
-    },
-    {
-      "name": "libc",
-      "hidden": true,
-      "inherits": "base",
-      "cacheVariables": {
-        "USE_LIBC": "ON"
+        "CMAKE_C_COMPILER": "clang-22",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
       }
     },
     {
       "name": "debug",
       "displayName": "Debug",
-      "description": "-O0, simboli, sanitizer; libstdc (GNU)",
+      "description": "-O0, simboli, sanitizer; Clang",
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug"
@@ -37,7 +28,7 @@
     {
       "name": "relwithdebinfo",
       "displayName": "RelWithDebInfo",
-      "description": "Come Release, con simboli di debug; libstdc (GNU)",
+      "description": "Come Release, con simboli di debug; Clang",
       "inherits": "base",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo"
@@ -46,35 +37,8 @@
     {
       "name": "release",
       "displayName": "Release",
-      "description": "-O3, -march=native; libstdc (GNU)",
+      "description": "-O3, -march=native; Clang",
       "inherits": "base",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Release"
-      }
-    },
-    {
-      "name": "debug-libc",
-      "displayName": "Debug (libc)",
-      "description": "-O0, simboli, sanitizer; libc (LLVM)",
-      "inherits": "libc",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "Debug"
-      }
-    },
-    {
-      "name": "relwithdebinfo-libc",
-      "displayName": "RelWithDebInfo (libc)",
-      "description": "Come Release, con simboli di debug; libc (LLVM)",
-      "inherits": "libc",
-      "cacheVariables": {
-        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
-      }
-    },
-    {
-      "name": "release-libc",
-      "displayName": "Release (libc)",
-      "description": "-O3, -march=native; libc (LLVM)",
-      "inherits": "libc",
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Release"
       }
@@ -95,21 +59,6 @@
       "name": "release",
       "displayName": "Release",
       "configurePreset": "release"
-    },
-    {
-      "name": "debug-libc",
-      "displayName": "Debug (libc)",
-      "configurePreset": "debug-libc"
-    },
-    {
-      "name": "relwithdebinfo-libc",
-      "displayName": "RelWithDebInfo (libc)",
-      "configurePreset": "relwithdebinfo-libc"
-    },
-    {
-      "name": "release-libc",
-      "displayName": "Release (libc)",
-      "configurePreset": "release-libc"
     }
   ]
 }

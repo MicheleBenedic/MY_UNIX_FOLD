@@ -3,11 +3,10 @@
 Checks: >
   -*,
   clang-analyzer-*,
-  clang-diagnose-*,
+  clang-diagnostic-*,
   bugprone-*,
   performance-*,
-  portability-*,
-  
+  portability-*
 
 WarningsAsErrors: ''
 HeaderFilterRegex: '.*'

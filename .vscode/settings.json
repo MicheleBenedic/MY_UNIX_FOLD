@@ -35,5 +35,8 @@
   "lldb.server": "/usr/lib/llvm-22/bin/lldb-server",
   "[cpp]": {
     "editor.defaultFormatter": "xaver.clang-format"
+  },
+  "[c]": {
+    "editor.defaultFormatter": "xaver.clang-format"
   }
 }

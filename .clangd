@@ -1,5 +1,5 @@
-# clangd legge i flag di compilazione da build/compile_commands.json,
+# clangd legge i flag di compilazione da build/debug/compile_commands.json,
 # generato da CMake (CMAKE_EXPORT_COMPILE_COMMANDS nel preset).
 CompileFlags:
-  CompilationDatabase: build
+  CompilationDatabase: build/debug
   Add: [-std=c23]

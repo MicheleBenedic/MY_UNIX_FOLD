@@ -2,96 +2,31 @@
     "version": "2.0.0",
     "tasks": [
         {
-            // Compila solo il target del file aperto nell'editor.
-            // Nome target come nel CMakeLists: percorso relativo alla radice, "/" -> "_"
-            // (src/es01/somma.cpp -> src_es01_somma)
-            "label": "build file corrente",
+            "label": "CMake: Build",
             "type": "shell",
-            "command": "rel=$(realpath --relative-to='${workspaceFolder}' '${file}'); t=${rel%.*}; cmake --build '${workspaceFolder}/build' --target \"${t//\\//_}\"",
-            "options": {
-                "shell": {
-                    "executable": "/bin/bash",
-                    "args": [
-                        "-c"
-                    ]
-                }
-            },
+            "command": "cmake --build --preset debug",
             "group": {
                 "kind": "build",
                 "isDefault": true
             },
-            "problemMatcher": {
-                "base": "$gcc",
-                "fileLocation": "absolute"
-            },
-            "presentation": {
-                "reveal": "silent",
-                "clear": true
-            }
-        },
-        {
-            // Esegue il file aperto nel terminale, senza debugger: così funziona anche
-            // la ricerca dei memory leak. I sanitizer ci sono solo nei preset Debug.
-            "label": "esegui con controllo leak",
-            "type": "shell",
-            "command": "'${fileDirname}/bin/${fileBasenameNoExtension}'",
-            "options": {
-                "cwd": "${fileDirname}",
-                "env": {
-                    "ASAN_OPTIONS": "detect_leaks=1"
-                }
-            },
-            "dependsOn": "build file corrente",
-            "problemMatcher": [],
-            "presentation": {
-                "reveal": "always",
-                "focus": true,
-                "clear": true
-            }
-        },
-        {
-            // Compila il target scelto nella barra di stato di CMake Tools ("Launch target").
-            "label": "build target CMake",
-            "type": "shell",
-            "command": "cmake --build '${workspaceFolder}/build' --target '${command:cmake.launchTargetName}'",
-            "problemMatcher": {
-                "base": "$gcc",
-                "fileLocation": "absolute"
-            },
-            "presentation": {
-                "reveal": "silent",
-                "clear": true
-            }
-        },
-        {
-            "label": "CMake: Build",
-            "type": "shell",
-            "command": "cmake --build build",
-            "group": "build",
             "problemMatcher": []
         },
         {
             "label": "CTest: Run",
             "type": "shell",
-            "command": "ctest --test-dir build --output-on-failure",
+            "command": "ctest --test-dir build/debug --output-on-failure",
             "problemMatcher": []
         },
         {
             "label": "CTest: Verbose",
             "type": "shell",
-            "command": "ctest --test-dir build --verbose",
-            "problemMatcher": []
-        },
-        {
-            "label": "CMake: Disable Testing",
-            "type": "shell",
-            "command": "cmake -S . -B build -DBUILD_TESTING=OFF",
+            "command": "ctest --test-dir build/debug --verbose",
             "problemMatcher": []
         },
         {
             "label": "Build + Test",
             "type": "shell",
-            "command": "cmake --build build && ctest --test-dir build --output-on-failure",
+            "command": "cmake --build --preset debug && ctest --test-dir build/debug --output-on-failure",
             "group": "build",
             "problemMatcher": []
         }

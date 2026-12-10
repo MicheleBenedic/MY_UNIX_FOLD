@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 4.4.3)
+cmake_minimum_required(VERSION 3.25)
 
 project(MY_UNIX_FOLD LANGUAGES C)
 
@@ -53,16 +53,24 @@ FetchContent_Declare(
 # Configure CMocka options before making available
 set(WITH_STATIC_LIB ON CACHE BOOL "Build static library" FORCE)
 set(WITH_EXAMPLES OFF CACHE BOOL "Build examples" FORCE)
-set(UNIT_TESTING OFF CACHE BOOL "Build unit tests" FORCE)
+set(UNIT_TESTING ON CACHE BOOL "Build unit tests" FORCE)
 
 FetchContent_MakeAvailable(cmocka)
 
 add_executable(MY_UNIX_FOLD
     src/main.c
+    src/fold.c
 )
+
+target_include_directories(MY_UNIX_FOLD PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 
 add_executable(MY_UNIX_FOLD_TESTS
     tests/test_main.c
 )
 
 target_link_libraries(MY_UNIX_FOLD_TESTS PRIVATE cmocka-static)
+
+target_compile_definitions(MY_UNIX_FOLD PRIVATE _POSIX_C_SOURCE=200809L)
+target_compile_definitions(MY_UNIX_FOLD_TESTS PRIVATE _POSIX_C_SOURCE=200809L)
+
+add_test(NAME MyTestSuite COMMAND MY_UNIX_FOLD_TESTS)
